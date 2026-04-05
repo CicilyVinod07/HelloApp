@@ -1,23 +1,23 @@
-
-
-
-package org.example;
-
 public class HelloApp {
     public static void main(String[] args) {
-        if (args.length > 0) {
-            StringBuilder names = new StringBuilder();
 
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
-                if (i < args.length - 1) {
-                    names.append(", ");
-                }
-            }
+        StringBuilder nameBuilder = new StringBuilder();
 
-            System.out.println("Hello, " + names + "!");
-        } else {
+        // Check if no arguments are provided
+        if (args.length == 0) {
             System.out.println("Hello, World!");
+            return;
         }
+
+        // Append all names with delimiter
+        for (String name : args) {
+            nameBuilder.append(name).append(", ");
+        }
+
+        // Remove trailing ", "
+        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+
+        // Print final greeting
+        System.out.println("Hello, " + names + "!");
     }
 }
